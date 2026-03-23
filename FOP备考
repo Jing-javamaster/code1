@@ -1,1 +1,39 @@
+Aufgabe 1 / 1a
+
+///泛型接口A（泛型参数C，N）C限于Container的所有SUBtypen，N是Number的子类: 
+public interface A(C extends Container, N extends Number){
+
+}
+
+‼️某类型及其 supertypen：？ super 某类型
+
+Java 的类型参数声明不能写 super，只能写extends。
+<X super Container>   // ❌
+<X extends Container> // ✅
+⚠️
+这里要注意对于Wildcards和Generics的区别：
+受限于Subtypen可以通过Generics （类型参数）和Wildcards；受限于Supertypen只能用Wildcards
+‼️受限类型参数是在“定义一个类型变量‼️”。
+wildcard是在“说某个位置我不关心具体类型，但它必须满足某种边界”。
+
+受限类型参数的特点                      wildcard 的特点
+特点1：有名字。                        特点1：没有名字
+比如 C, N, T, E, K, V                只有 ?
+
+特点2：可以重复使用。                    特点2：不能在别处复用
+比如你可以在很多地方都写 C                因为它没有名字，你没法说“前面那个 ? 和后面这个 ? 是同一个类型”
+
+特点3：表示“同一个类型”                  特点3：只用于描述某个位置的类型范围
+这个很关键。                           它只是限制这里能放什么，不是定义一个可复用的类型变量
+
+
+
+
+
+
+
+
+
+
+
 
